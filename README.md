@@ -8,7 +8,8 @@ Everything for the demo is on `main`:
 
 | Part | Where |
 |---|---|
-| Cloud Grid | `DriverFactory.java` (hub URL and `LT:Options`), `Credentials.java` |
+| Cloud Grid demo (one file) | `demo/SeleniumCloudDemo.java`: credentials, hub URL, capabilities and test steps together. Run: `mvn test -Dtest=SeleniumCloudDemo` |
+| Cloud Grid, full suite | `DriverFactory.java` (hub URL and `LT:Options`), `Credentials.java` |
 | GitHub Actions | `.github/workflows/tests.yml` |
 | HyperExecute | `hyperexecute.yaml`, `scripts/hyperexecute.sh` |
 | How to run, add a test, fix a failure | `RUNBOOK.md` |

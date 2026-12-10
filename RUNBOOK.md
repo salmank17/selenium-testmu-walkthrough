@@ -23,6 +23,7 @@ In GitHub: repository, Settings, Secrets and variables, Actions. Add `LT_USERNAM
 | Where | Command | Notes |
 |---|---|---|
 | TestMu AI Cloud Grid (sequential) | `mvn test` | One session at a time. Build name from `BUILD_NAME` (default `ps-walkthrough`) |
+| Single-file demo | `mvn test -Dtest=SeleniumCloudDemo` | One test with everything in one file. Not part of `mvn test` or HyperExecute |
 | One class | `mvn test -Dtest=CartTest` | Same pattern HyperExecute uses per class |
 | HyperExecute (parallel) | `./scripts/hyperexecute.sh` | Downloads the CLI the first time. Linux and macOS |
 | HyperExecute on Windows | see below | |
