@@ -58,7 +58,6 @@ Check the YAML without running anything: add `--validate`.
 
 | Run | Tests | Wall-clock |
 |---|---|---|
-| In-house grid (`main`) | 15 | |
 | Cloud Grid, sequential | 15 | |
 | HyperExecute, parallel | 15 | |
 

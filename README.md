@@ -1,28 +1,30 @@
-# Selenium suite: in-house grid to TestMu AI Cloud, CI and HyperExecute
+# Selenium tests on TestMu AI: Cloud Grid, GitHub Actions and HyperExecute
 
-A small Java + Selenium + TestNG + Maven suite that tests the public
+A Java + Selenium + TestNG + Maven project that tests the public
 [TestMu AI eCommerce Playground](https://ecommerce-playground.lambdatest.io/).
-It exists to walk through a migration in four stages. No customer data.
+It has 15 tests in 5 classes: `HomePageTest`, `SearchTest`, `ProductTest`, `CartTest`, `LoginTest`.
 
-15 tests in 5 classes: `HomePageTest`, `SearchTest`, `ProductTest`, `CartTest`, `LoginTest`.
+Everything for the demo is on `main`:
 
-## Branches (one stage each, one click per diff)
+| Part | Where |
+|---|---|
+| Cloud Grid | `DriverFactory.java` (hub URL and `LT:Options`), `Credentials.java` |
+| GitHub Actions | `.github/workflows/tests.yml` |
+| HyperExecute | `hyperexecute.yaml`, `scripts/hyperexecute.sh` |
+| How to run, add a test, fix a failure | `RUNBOOK.md` |
 
-| Branch | Stage | What changes |
-|---|---|---|
-| `main` | 0. Baseline | Tests run on a local Selenium Grid (`docker compose up -d`) |
-| `step-1-cloud-grid` | 1. Cloud Grid | 3 commits: credentials as env vars, hub URL, `LT:Options` |
-| `step-2-github-actions` | 2. CI | `.github/workflows/tests.yml` runs the suite on the Cloud Grid |
-| `step-3-hyperexecute` | 3. HyperExecute | `hyperexecute.yaml`: autosplit, parallel run from the CLI |
-| `step-4-hyperexecute-ci` | 4. Parallel in CI + handover | HyperExecute job in the workflow, `RUNBOOK.md` |
-
-Each branch is built on the previous one, so `git diff step-1-cloud-grid..step-2-github-actions` is the whole stage.
-
-## Run the baseline (stage 0)
+## Quick start
 
 ```bash
-docker compose up -d      # local Selenium Grid on http://localhost:4444
-mvn test
+export LT_USERNAME="your-username"
+export LT_ACCESS_KEY="your-access-key"
+mvn test                      # Cloud Grid, one test at a time
+./scripts/hyperexecute.sh     # HyperExecute, in parallel
 ```
 
 Requires JDK 17+ and Maven 3.9+.
+
+## Step-by-step history (optional)
+
+The `step-1-cloud-grid` to `step-4-hyperexecute-ci` branches and the `stage-0` to `stage-4` tags
+show how the project was built, one change at a time. `stage-0` is the original run on a local grid.
