@@ -16,11 +16,12 @@ public final class DriverFactory {
     public static WebDriver create(String testName) {
         ChromeOptions capabilities = new ChromeOptions();
 
-        String hub = "http://localhost:4444/wd/hub";
+        String hub = "https://" + Credentials.username() + ":" + Credentials.accessKey()
+                + "@hub.lambdatest.com/wd/hub";
         try {
             return new RemoteWebDriver(new URL(hub), capabilities);
         } catch (MalformedURLException e) {
-            throw new IllegalStateException("Invalid hub URL: " + hub, e);
+            throw new IllegalStateException("Invalid hub URL", e);
         }
     }
 }
