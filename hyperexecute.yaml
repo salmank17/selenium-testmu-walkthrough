@@ -1,0 +1,35 @@
+version: 0.1
+runson: linux
+
+# Split the discovered test classes across parallel machines.
+autosplit: true
+concurrency: 5
+globalTimeout: 30
+
+jobLabel:
+  - ps-walkthrough
+
+env:
+  BUILD_NAME: ps-walkthrough-hyperexecute
+
+# Reuse the Maven repository between runs, keyed on pom.xml.
+cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - .m2
+
+pre:
+  - mvn -Dmaven.repo.local=./.m2 dependency:resolve
+
+# One "test" = one test class. HyperExecute hands each class to a free machine.
+testDiscovery:
+  type: raw
+  mode: remote
+  command: grep -rh 'public class' src/test/java/com/testmu/walkthrough/tests | awk '{print $3}'
+
+testRunnerCommand: mvn -Dmaven.repo.local=./.m2 test -Dtest=$test
+
+# Reports come back with --download-artifacts.
+uploadArtefacts:
+  - name: surefire-reports
+    path:
+      - target/surefire-reports/**
