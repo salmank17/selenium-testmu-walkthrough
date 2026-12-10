@@ -1,0 +1,9 @@
+target/
+.m2/
+.idea/
+*.iml
+.vscode/
+.env
+hyperexecute
+hyperexecute.exe
+artifacts/
