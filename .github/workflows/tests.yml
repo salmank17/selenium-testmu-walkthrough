@@ -32,3 +32,32 @@ jobs:
         with:
           name: surefire-reports-cloud-grid
           path: target/surefire-reports/
+
+  hyperexecute:
+    name: Run tests in parallel on HyperExecute
+    runs-on: ubuntu-latest
+    env:
+      CI: "true"
+      LT_USERNAME: ${{ secrets.LT_USERNAME }}
+      LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download HyperExecute CLI
+        run: |
+          curl -fsSL -o hyperexecute https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute
+          chmod u+x ./hyperexecute
+
+      - name: Validate hyperexecute.yaml
+        run: ./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config hyperexecute.yaml --validate
+
+      - name: Run tests on HyperExecute
+        run: ./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config hyperexecute.yaml --download-artifacts --download-artifacts-path artifacts
+
+      - name: Upload HyperExecute artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperexecute-artifacts
+          path: artifacts/
+          if-no-files-found: warn
