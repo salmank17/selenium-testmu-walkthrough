@@ -29,3 +29,5 @@ Requires JDK 17+ and Maven 3.9+.
 
 The `step-1-cloud-grid` to `step-4-hyperexecute-ci` branches and the `stage-0` to `stage-4` tags
 show how the project was built, one change at a time. `stage-0` is the original run on a local grid.
+
+*Last updated for the CI demo*
