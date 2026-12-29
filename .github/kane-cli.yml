@@ -1,0 +1,12 @@
+# Added by the Kane App. Fill in app.start, then merge.
+version: 1
+access:
+  ask: [OWNER, MEMBER, COLLABORATOR]
+  run: [OWNER, MEMBER, COLLABORATOR]
+auto_continue: true
+heal: true
+parallel: 1
+app:
+  start: npm ci && npm run build && npm start   # <- how your app builds and starts
+  url: http://127.0.0.1:3000
+  timeout_seconds: 300
